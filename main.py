@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 app = FastAPI(
     title="TaskMind API",
-    description="AI-powered task management REST API",
+    description="Task management REST API with planned AI-powered features",
     version="1.0.0",
 )
 
@@ -19,6 +19,6 @@ def health_check():
 @app.get("/")
 def root():
     return {
-        "message": "Welcome to TaskMind API",
-        "docs": "/docs",
+        "message": f"Welcome to {app.title}",
+        "docs": app.docs_url,
     }

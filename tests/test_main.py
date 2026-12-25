@@ -10,7 +10,7 @@ def test_root():
 
     assert response.status_code == 200
     assert response.json() == {
-        "message": "Welcome to TaskMind API",
+        "message": f"Welcome to TaskMind API",
         "docs": "/docs",
     }
 
@@ -21,8 +21,8 @@ def test_health_check():
     data = response.json()
 
     assert data["status"] == "healthy"
-    assert data["service"] == "TaskMind API"
-    assert data["version"] == "1.0.0"
+    assert data["service"] == app.title
+    assert data["version"] == app.version
 
 
 def test_endpoint_not_found():
