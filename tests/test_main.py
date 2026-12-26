@@ -40,3 +40,14 @@ def test_method_not_allowed():
     assert data["detail"] == "Method Not Allowed"
     headers = response.headers
     assert headers["allow"] == "GET"
+
+
+def test_get_tasks():
+    response = client.get("/tasks")
+    assert response.status_code == 200
+    data = response.json()
+    assert isinstance(data, list)
+    assert len(data) == 3
+    assert data[0]["id"] == 1
+    assert data[0]["title"] == "Learn FastAPI"
+    assert data[0]["completed"] is False
